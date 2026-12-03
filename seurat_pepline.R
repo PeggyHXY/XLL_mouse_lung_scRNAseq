@@ -518,7 +518,7 @@ for(x in cluster1){
   
   trans <- bitr(gene_up, fromType="SYMBOL",toType="ENTREZID", OrgDb="org.Mm.eg.db")
   #KEGG <- enrichKEGG(gene = trans$ENTREZID, organism = 'mmu', pvalueCutoff = 1, qvalueCutoff = 1)
-  GOBP <- enrichGO(gene = trans$ENTREZID,OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.2)
+  GOBP <- enrichGO(gene = trans$ENTREZID,OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.05)
   if(!is.null(GOBP)){
     data_map <- GOBP@result
     data_map <- data_map[data_map$Count>3,c("Description","Count","pvalue")]
@@ -2195,7 +2195,7 @@ for(x in levels(total_CD8T$cluster_name_slim)){
     print("up")
     trans <- bitr(gene_up, fromType="SYMBOL",toType="ENTREZID", OrgDb="org.Mm.eg.db")
     #KEGG <- enrichKEGG(gene = trans$ENTREZID, organism = 'mmu', pvalueCutoff = 1, qvalueCutoff = 1)
-    GOBP <- enrichGO(gene = trans$SYMBOL,keyType = 'SYMBOL',OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.2)
+    GOBP <- enrichGO(gene = trans$SYMBOL,keyType = 'SYMBOL',OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.05)
     if(!is.null(GOBP)){
       data_map <- GOBP@result
       write.csv(data_map,file = paste0("CD8T/",label,"/Enrich_Up_",x,".csv"),row.names = T,col.names = T)
@@ -2952,7 +2952,7 @@ for(x in levels(total_CD4T$cluster_name_slim)){
     print("up")
     trans <- bitr(gene_up, fromType="SYMBOL",toType="ENTREZID", OrgDb="org.Mm.eg.db")
     #KEGG <- enrichKEGG(gene = trans$ENTREZID, organism = 'mmu', pvalueCutoff = 1, qvalueCutoff = 1)
-    GOBP <- enrichGO(gene = trans$SYMBOL,keyType = 'SYMBOL',OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.2)
+    GOBP <- enrichGO(gene = trans$SYMBOL,keyType = 'SYMBOL',OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.05)
     if(!is.null(GOBP)){
       data_map <- GOBP@result
       write.csv(data_map,file = paste0(label,"/Enrich_Up_",x,".csv"),row.names = T,col.names = T)
@@ -3564,7 +3564,7 @@ for(x in levels(total_DC$cluster_name_slim)){
     print("up")
     trans <- bitr(gene_up, fromType="SYMBOL",toType="ENTREZID", OrgDb="org.Mm.eg.db")
     #KEGG <- enrichKEGG(gene = trans$ENTREZID, organism = 'mmu', pvalueCutoff = 1, qvalueCutoff = 1)
-    GOBP <- enrichGO(gene = trans$ENTREZID,OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.2)
+    GOBP <- enrichGO(gene = trans$ENTREZID,OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.05)
     if(!is.null(GOBP)){
       data_map <- GOBP@result
       write.csv(data_map,file = paste0(label,"/Enrich_Up_",x,".csv"),row.names = T,col.names = T)
@@ -4037,7 +4037,7 @@ for(x in levels(total_mono$cluster_name_slim)){
     print("up")
     trans <- bitr(gene_up, fromType="SYMBOL",toType="ENTREZID", OrgDb="org.Mm.eg.db")
     #KEGG <- enrichKEGG(gene = trans$ENTREZID, organism = 'mmu', pvalueCutoff = 1, qvalueCutoff = 1)
-    GOBP <- enrichGO(gene = trans$SYMBOL,keyType = "SYMBOL",OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.2)
+    GOBP <- enrichGO(gene = trans$SYMBOL,keyType = "SYMBOL",OrgDb = "org.Mm.eg.db",ont = "BP",pvalueCutoff = 0.05, qvalueCutoff = 0.05)
     if(!is.null(GOBP)){
       data_map <- GOBP@result
       write.csv(data_map,file = paste0(label,"/Enrich_Up_",x,".csv"),row.names = T,col.names = T)
